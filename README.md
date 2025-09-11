@@ -1,9 +1,5 @@
-# Open Deep Research
+# Open Research
 
-<div align="center">
-  <img src="demo.gif" alt="Open Deep Research Demo" width="800"/>
-  <p><em>Note: Demo is sped up for brevity</em></p>
-</div>
 
 A powerful open-source research assistant that generates comprehensive AI-powered reports from web search results. Unlike other Deep Research solutions, it provides seamless integration with multiple AI platforms including Google, OpenAI, Anthropic, DeepSeek, and even local models - giving you the freedom to choose the perfect AI model for your specific research requirements.
 
@@ -89,43 +85,7 @@ This feature is perfect for:
 - Academic research requiring deep exploration of interconnected topics
 - Market research needing multiple angles of investigation
 - Complex topic analysis requiring recursive deep dives
-- Any research task where you need to "follow the thread" of information
-
-## Configuration
-
-The app's settings can be customized through the configuration file at `lib/config.ts`. Here are the key parameters you can adjust:
-
-### Rate Limits
-
-Control rate limiting and the number of requests allowed per minute for different operations:
-
-```typescript
-rateLimits: {
-  enabled: true,         // Enable/disable rate limiting (set to false to skip Redis setup)
-  search: 5,            // Search requests per minute
-  contentFetch: 20,     // Content fetch requests per minute
-  reportGeneration: 5,  // Report generation requests per minute
-}
-```
-
-Note: If you set `enabled: false`, you can run the application without setting up Redis. This is useful for local development or when you don't need rate limiting.
-
-### Search Provider Configuration
-
-The app supports both Google Custom Search and Bing Search APIs. You can configure your preferred search provider in `lib/config.ts`:
-
-```typescript
-search: {
-  resultsPerPage: 10,
-  maxSelectableResults: 3,
-  provider: 'google', // 'google' or 'bing'
-  safeSearch: {
-    google: 'active',  // 'active' or 'off'
-    bing: 'moderate'   // 'moderate', 'strict', or 'off'
-  },
-  market: 'en-US',
-}
-```
+- 
 
 To use Google Custom Search:
 
@@ -262,57 +222,6 @@ OpenRouter provides access to various AI models through a unified API. By defaul
 
 When using advanced reasoning models like OpenAI's o1 or DeepSeek Reasoner, you may need to increase the serverless function duration limit as these models typically take longer to generate comprehensive reports. The default duration might not be sufficient.
 
-For Vercel deployments, you can increase the duration limit in your `vercel.json`:
-
-```json
-{
-  "functions": {
-    "app/api/report/route.ts": {
-      "maxDuration": 120
-    }
-  }
-}
-```
-
-Or modify the duration in your route file:
-
-```typescript
-// In app/api/report/route.ts
-export const maxDuration = 120 // Set to 120 seconds or higher
-```
-
-Note: The maximum duration limit may vary based on your hosting platform and subscription tier.
-
-### Local Models with Ollama
-
-The app supports local model inference through Ollama integration. You can:
-
-1. Install [Ollama](https://ollama.ai/) on your machine
-2. Pull your preferred models using `ollama pull model-name`
-3. Configure the model in `lib/config.ts`:
-
-```typescript
-platforms: {
-  ollama: {
-    enabled: true,
-    models: {
-      'your-model-name': {
-        enabled: true,
-        label: 'Your Model Display Name'
-      }
-    }
-  }
-}
-```
-
-Local models through Ollama bypass rate limiting since they run on your machine. This makes them perfect for development, testing, or when you need unlimited generations.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20+
-- npm, yarn, pnpm, or bun
 
 ### Installation
 
@@ -491,27 +400,4 @@ You'll need two components to use Google Custom Search:
 - [Upstash Redis](https://upstash.com/) - Rate limiting
 - [jsPDF](https://github.com/parallax/jsPDF) & [docx](https://github.com/dolanmiu/docx) - Document generation
 
-The app will use the configured provider (default: Google) for all searches. You can switch providers by updating the `provider` value in the config file.
-
-## Demo
-
-Try it out at: [Open Deep Research](https://opendeepresearch.vercel.app/)
-
-## Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-
-## License
-
-[MIT](https://github.com/btahir/open-deep-research/blob/main/LICENSE)
-
-## Acknowledgments
-
-- Inspired by Google's Gemini Deep Research feature
-- Built with amazing open source tools and APIs
-
-## Follow Me
-
-If you're interested in following all the random projects I'm working on, you can find me on Twitter:
-
-[![Twitter Follow](https://img.shields.io/twitter/follow/deepwhitman?style=social)](https://x.com/deepwhitman)
+The app will use the configured provider (default: Google) for all searches. You can switch providers by updating the `provider` value in the config file.low/deepwhitman?style=social)](https://x.com/deepwhitman)
